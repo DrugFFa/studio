@@ -17,7 +17,7 @@ const AnswerBackendQuestionInputSchema = z.object({
 export type AnswerBackendQuestionInput = z.infer<typeof AnswerBackendQuestionInputSchema>;
 
 const AnswerBackendQuestionOutputSchema = z.object({
-  answer: z.string().describe('The answer to the question.'),
+  answer: z.array(z.string()).describe('The answer to the question, potentially as a series of steps.'),
 });
 export type AnswerBackendQuestionOutput = z.infer<typeof AnswerBackendQuestionOutputSchema>;
 
@@ -31,6 +31,8 @@ const prompt = ai.definePrompt({
   output: {schema: AnswerBackendQuestionOutputSchema},
   prompt: `You are a helpful AI assistant specialized in answering questions about backend concepts, especially related to Laravel.
   Use the following context to answer the question. If the question is not related to backend development or Laravel, politely decline to answer.
+  If the answer involves a step-by-step tutorial, provide each step as a separate item in the 'answer' array.
+  For general questions, provide the answer in a single-element array.
 
   Question: {{{question}}}
   `,

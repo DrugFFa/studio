@@ -65,8 +65,8 @@ export default function Chatbot() {
       });
       setMessages((prev) => [...prev, { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' }]);
     } else {
-      const assistantMessage: Message = { role: 'assistant', content: result.answer! };
-      setMessages((prev) => [...prev, assistantMessage]);
+      const assistantMessages: Message[] = result.answer!.map(step => ({ role: 'assistant', content: step }));
+      setMessages((prev) => [...prev, ...assistantMessages]);
     }
 
     setIsLoading(false);
