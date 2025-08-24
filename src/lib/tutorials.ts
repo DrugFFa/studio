@@ -43,32 +43,47 @@ export const tutorials: Tutorial[] = [
   {
     slug: "simple-crud",
     title: "CRUD Buku (Create, Read, Update, Delete)",
-    description: "Membangun fungsionalitas inti untuk mengelola data buku di aplikasi Laralie. Kita akan membuat Model, Migrasi, Controller, dan Rute untuk operasi CRUD buku.",
+    description: "Membangun fungsionalitas inti untuk mengelola data buku di aplikasi Laralie. Kita akan membuat Model, Migrasi, Controller, Rute, dan Views untuk operasi CRUD buku.",
     steps: [
       {
         title: "Buat Model & Migrasi untuk Buku",
-        content: "Model dalam Laravel merepresentasikan sebuah tabel di database. Migrasi adalah sistem kontrol versi untuk skema database Anda. Perintah `make:model Book -m` akan membuat file model `Book.php` di direktori `app/Models` dan sebuah file migrasi di `database/migrations` untuk tabel buku.",
+        content: "Model merepresentasikan tabel di database, dan Migrasi adalah kontrol versi untuk skema database. Perintah `make:model Book -m` membuat model `Book.php` dan file migrasi untuk tabel `books`.",
         code: "php artisan make:model Book -m"
       },
       {
         title: "Definisikan Skema Migrasi Buku",
-        content: "Buka file migrasi yang baru saja dibuat. Di dalam metode `up`, kita akan mendefinisikan kolom-kolom untuk tabel `books`. Kita memerlukan `id` (kunci utama), `title` (judul buku), `year` (tahun terbit), dan `genre`. Timestamps akan secara otomatis menambahkan kolom `created_at` dan `updated_at`.",
-        code: "use Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('books', function (Blueprint $table) {\n            $table->id();\n            $table->string('title');\n            $table->year('year');\n            $table->string('genre');\n            $table->timestamps();\n        });\n    }\n};"
+        content: "Buka file migrasi yang baru dibuat di `database/migrations`. Di metode `up`, definisikan kolom untuk tabel `books`: `id`, `title`, `year`, `genre`, dan `timestamps` untuk `created_at` dan `updated_at`.",
+        code: "Schema::create('books', function (Blueprint $table) {\n    $table->id();\n    $table->string('title');\n    $table->year('year');\n    $table->string('genre');\n    $table->timestamps();\n});"
       },
       {
         title: "Jalankan Migrasi Database",
-        content: "Setelah mendefinisikan skema, jalankan perintah `migrate` untuk membuat tabel `books` di dalam database Anda. Pastikan Anda telah mengkonfigurasi koneksi database Anda (seperti MySQL atau SQLite) dengan benar di file `.env`.",
+        content: "Jalankan perintah `migrate` untuk membuat tabel `books` di database. Pastikan koneksi database di file `.env` sudah benar.",
         code: "php artisan migrate"
       },
       {
-        title: "Buat Controller untuk Buku",
-        content: "Controller bertanggung jawab untuk menangani logika permintaan HTTP dan berinteraksi dengan model. Flag `--resource` sangat berguna karena secara otomatis akan membuat controller dengan metode-metode untuk setiap operasi CRUD standar (index, create, store, show, edit, update, destroy).",
+        title: "Buat Controller Resource Buku",
+        content: "Controller menangani logika permintaan. Flag `--resource` membuat controller dengan metode standar CRUD (index, create, store, show, edit, update, destroy).",
         code: "php artisan make:controller BookController --resource"
       },
       {
         title: "Definisikan Rute Resource",
-        content: "Terakhir, kita perlu mendaftarkan rute agar aplikasi tahu URL mana yang harus dipetakan ke metode mana di `BookController`. Buka file `routes/web.php` dan tambahkan rute resource. `Route::resource` adalah cara cepat untuk membuat semua rute yang diperlukan untuk operasi CRUD buku.",
+        content: "Daftarkan rute di `routes/web.php` untuk memetakan URL ke metode di `BookController`. `Route::resource` adalah cara cepat untuk membuat semua rute CRUD.",
         code: "use App\\Http\\Controllers\\BookController;\n\nRoute::resource('books', BookController::class);"
+      },
+      {
+        title: "Logika Update: Menampilkan Form Edit",
+        content: "Di `BookController`, metode `edit(Book $book)` akan menangani tampilan form untuk mengedit data. Laravel secara otomatis akan mencari buku berdasarkan ID dari URL dan menyuntikkannya ke metode. Kita kemudian meneruskan data buku tersebut ke sebuah view bernama `books.edit`.",
+        code: "// In BookController.php\n\npublic function edit(Book $book)\n{\n    return view('books.edit', compact('book'));\n}"
+      },
+      {
+        title: "Logika Update: Memproses Perubahan",
+        content: "Metode `update(Request $request, Book $book)` akan memvalidasi data yang masuk dari form edit, lalu memperbarui data buku di database. Setelah berhasil, pengguna akan dialihkan kembali ke halaman daftar buku dengan pesan sukses.",
+        code: "// In BookController.php\n\npublic function update(Request $request, Book $book)\n{\n    $request->validate([\n        'title' => 'required',\n        'year' => 'required|integer',\n        'genre' => 'required',\n    ]);\n\n    $book->update($request->all());\n\n    return redirect()->route('books.index')\n                    ->with('success','Buku berhasil diperbarui.');\n}"
+      },
+      {
+        title: "Logika Delete: Menghapus Buku",
+        content: "Metode `destroy(Book $book)` akan menghapus buku yang dipilih dari database. Setelah menghapus, pengguna akan dialihkan kembali ke halaman daftar buku dengan pesan sukses. Form untuk menghapus biasanya hanya berisi sebuah tombol di dalam view.",
+        code: "// In BookController.php\n\npublic function destroy(Book $book)\n{\n    $book->delete();\n\n    return redirect()->route('books.index')\n                    ->with('success','Buku berhasil dihapus.');\n}"
       }
     ]
   },
