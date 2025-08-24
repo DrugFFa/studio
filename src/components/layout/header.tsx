@@ -3,7 +3,7 @@ import { Leaf } from "lucide-react";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm sm:px-6">
+    <header className="flex h-16 items-center gap-4 border-b bg-background px-4 sm:px-6">
       <SidebarTrigger className="md:hidden" />
       <div className="flex items-center gap-2">
         <Leaf className="h-6 w-6 text-primary" />
