@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 
   return {
-    title: `${tutorial.title} | Laravel Leap`,
+    title: `${tutorial.title} | Laralie`,
     description: tutorial.description,
   }
 }

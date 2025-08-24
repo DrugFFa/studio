@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Laravel Leap',
+  title: 'Laralie',
   description: 'An interactive platform for learning Laravel, from setup to deployment.',
 };
 

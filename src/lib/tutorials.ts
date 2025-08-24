@@ -14,91 +14,91 @@ export type Tutorial = {
 export const tutorials: Tutorial[] = [
   {
     slug: "setup-laravel",
-    title: "Setup Laravel",
-    description: "Get your Laravel development environment up and running in a few simple steps.",
+    title: "Setup Proyek Laralie",
+    description: "Panduan lengkap untuk menyiapkan lingkungan pengembangan Laravel Anda dari awal. Studi kasus: Memulai proyek aplikasi manajemen tugas bernama Laralie.",
     steps: [
       {
-        title: "Install Composer",
-        content: "Laravel utilizes Composer to manage its dependencies. First, you need to have Composer installed on your machine. If you don't have it, download it from getcomposer.org.",
+        title: "Instalasi Composer",
+        content: "Laravel menggunakan Composer untuk mengelola semua dependensinya, seperti pustaka dan paket. Composer adalah manajer dependensi untuk PHP. Pastikan Anda sudah menginstalnya. Jika belum, Anda bisa mengunduhnya dari situs resmi getcomposer.org. Perintah ini akan mengunduh dan memverifikasi installer.",
         code: "php -r \"copy('https://getcomposer.org/installer', 'composer-setup.php');\"\nphp -r \"if (hash_file('sha384', 'composer-setup.php') === 'dac665fdc30fdd8ec78b38b9dd00c64f2008b6a129237a70a5d2204ae54fde15f69e695d21b7a61a026bde3fb445f17d') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;\"\nphp composer-setup.php\nphp -r \"unlink('composer-setup.php');\""
       },
       {
-        title: "Create a New Laravel Project",
-        content: "Once Composer is installed, you can create a new Laravel project using the Composer `create-project` command.",
-        code: "composer create-project --prefer-dist laravel/laravel laravel-leap-app"
+        title: "Buat Proyek Laravel Baru",
+        content: "Setelah Composer terinstal, Anda dapat membuat proyek Laravel baru. Kita akan menamai proyek aplikasi manajemen tugas kita 'laralie'. Perintah ini akan membuat direktori baru bernama 'laralie' dan mengunduh semua file boilerplate Laravel ke dalamnya.",
+        code: "composer create-project --prefer-dist laravel/laravel laralie"
       },
       {
-        title: "Start the Development Server",
-        content: "Navigate into your new project directory and use the Artisan CLI's `serve` command to start a local development server.",
-        code: "cd laravel-leap-app\nphp artisan serve"
+        title: "Jalankan Development Server",
+        content: "Masuk ke direktori proyek Anda dan gunakan perintah `serve` dari Artisan CLI (Command Line Interface) Laravel. Perintah ini akan menjalankan server pengembangan lokal, biasanya di http://127.0.0.1:8000. Anda bisa melihat halaman selamat datang Laravel di browser Anda.",
+        code: "cd laralie\nphp artisan serve"
       },
       {
-        title: "Configure Environment",
-        content: "Copy the `.env.example` file to `.env`. This file contains all the environment variables for your application. Then, generate an application key.",
+        title: "Konfigurasi Lingkungan",
+        content: "File `.env` digunakan untuk menyimpan semua variabel lingkungan sensitif seperti kredensial database dan kunci API. Salin file contoh `.env.example` menjadi `.env`. Kemudian, buat kunci aplikasi unik dengan perintah `key:generate`. Kunci ini digunakan untuk mengamankan sesi dan data terenkripsi lainnya.",
         code: "cp .env.example .env\nphp artisan key:generate"
       }
     ]
   },
   {
     slug: "simple-crud",
-    title: "Simple CRUD",
-    description: "Learn the fundamentals of Create, Read, Update, and Delete operations in Laravel.",
+    title: "CRUD Sederhana untuk Tugas",
+    description: "Pelajari dasar-dasar operasi Create, Read, Update, Delete (CRUD) di Laravel. Studi kasus: Membangun fungsionalitas inti untuk mengelola tugas di aplikasi Laralie.",
     steps: [
       {
-        title: "Create Model and Migration",
-        content: "Generate a new model and its corresponding database migration file for a 'Task' resource.",
+        title: "Buat Model & Migrasi",
+        content: "Model merepresentasikan sebuah tabel di database Anda. Migrasi adalah cara untuk mengelola skema database Anda secara terprogram. Perintah ini akan membuat file model `Task.php` di `app/Models` dan file migrasi di `database/migrations`.",
         code: "php artisan make:model Task -m"
       },
       {
-        title: "Define Migration Schema",
-        content: "Open the newly created migration file in `database/migrations` and define the schema for your `tasks` table.",
-        code: "Schema::create('tasks', function (Blueprint $table) {\n    $table->id();\n    $table->string('title');\n    $table->text('description')->nullable();\n    $table->boolean('completed')->default(false);\n    $table->timestamps();\n});"
+        title: "Definisikan Skema Migrasi",
+        content: "Buka file migrasi yang baru dibuat. Di dalam metode `up`, kita akan mendefinisikan kolom untuk tabel `tasks`. Kita akan memiliki judul (title), deskripsi (description), dan status selesai (completed). Timestamps akan secara otomatis menambahkan kolom `created_at` dan `updated_at`.",
+        code: "use Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('tasks', function (Blueprint $table) {\n            $table->id();\n            $table->string('title');\n            $table->text('description')->nullable();\n            $table->boolean('completed')->default(false);\n            $table->timestamps();\n        });\n    }\n};"
       },
       {
-        title: "Run Migrations",
-        content: "Execute the migration to create the 'tasks' table in your database. Make sure your database is configured in the `.env` file.",
+        title: "Jalankan Migrasi",
+        content: "Setelah mendefinisikan skema, jalankan perintah `migrate` untuk membuat tabel `tasks` di database Anda. Pastikan Anda telah mengkonfigurasi koneksi database Anda dengan benar di file `.env`.",
         code: "php artisan migrate"
       },
       {
-        title: "Create Controller",
-        content: "Generate a resourceful controller to handle all the CRUD logic for your tasks.",
+        title: "Buat Controller",
+        content: "Controller bertugas menangani logika permintaan HTTP. Flag `--resource` akan membuat controller dengan metode untuk setiap operasi CRUD standar (index, create, store, show, edit, update, destroy).",
         code: "php artisan make:controller TaskController --resource"
       },
       {
-        title: "Define Routes",
-        content: "In your `routes/web.php` file, define a resource route that maps all the standard CRUD actions to your `TaskController`.",
+        title: "Definisikan Rute Resource",
+        content: "Terakhir, daftarkan rute untuk 'tasks' di `routes/web.php`. `Route::resource` adalah cara cepat untuk membuat semua rute yang diperlukan untuk operasi CRUD, yang akan dipetakan ke metode-metode di `TaskController`.",
         code: "use App\\Http\\Controllers\\TaskController;\n\nRoute::resource('tasks', TaskController::class);"
       }
     ]
   },
   {
     slug: "authentication",
-    title: "Authentication",
-    description: "Implement a complete login and registration system with Laravel's starter kits.",
+    title: "Sistem Autentikasi Pengguna",
+    description: "Implementasikan sistem login dan registrasi yang aman dan lengkap menggunakan Laravel Breeze. Studi kasus: Menambahkan fitur autentikasi agar setiap pengguna di Laralie hanya bisa melihat tugas mereka sendiri.",
     steps: [
       {
-        title: "Install Laravel Breeze",
-        content: "Laravel Breeze provides a minimal and simple starting point for building a Laravel application with authentication.",
+        title: "Instalasi Laravel Breeze",
+        content: "Laravel Breeze adalah paket autentikasi yang ringan dan modern. Ini menyediakan titik awal yang sederhana untuk membangun aplikasi Laravel dengan sistem login dan registrasi. Instal Breeze sebagai dependensi pengembangan.",
         code: "composer require laravel/breeze --dev"
       },
       {
-        title: "Install Breeze Scaffolding",
-        content: "Install the Breeze scaffolding with Blade templates. This will generate all the necessary routes, controllers, and views for authentication.",
+        title: "Pasang Scaffolding Breeze",
+        content: "Perintah ini akan memasang scaffolding frontend (views, routes, controllers) untuk autentikasi. Kita akan menggunakan stack Blade dengan opsi untuk menghasilkan dark mode dan pengujian Pest.",
         code: "php artisan breeze:install"
       },
       {
-        title: "Install NPM Dependencies",
-        content: "Install the frontend dependencies required by the authentication scaffolding.",
+        title: "Instalasi Dependensi NPM",
+        content: "Breeze menggunakan Tailwind CSS untuk styling. Perintah ini akan menginstal semua dependensi frontend yang diperlukan dari `package.json`, termasuk Tailwind CSS dan Alpine.js.",
         code: "npm install"
       },
       {
-        title: "Compile Assets",
-        content: "Compile your frontend assets using Vite.",
+        title: "Kompilasi Aset Frontend",
+        content: "Jalankan Vite untuk mengkompilasi file CSS dan JavaScript Anda. `npm run dev` akan memulai server pengembangan Vite yang akan memantau perubahan file Anda secara otomatis.",
         code: "npm run dev"
       },
       {
-        title: "Run Migrations",
-        content: "The Breeze installation added user-related migrations. Run them to update your database schema.",
+        title: "Jalankan Migrasi Database",
+        content: "Instalasi Breeze menambahkan migrasi untuk tabel `users` dan tabel terkait lainnya. Jalankan migrasi untuk memperbarui skema database Anda. Sekarang, Anda akan memiliki fungsionalitas registrasi dan login yang berfungsi penuh!",
         code: "php artisan migrate"
       }
     ]

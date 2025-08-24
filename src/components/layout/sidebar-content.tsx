@@ -28,7 +28,7 @@ export function SidebarContent() {
            <Link href="/" className="flex items-center gap-2 group whitespace-nowrap">
              <Leaf className="h-8 w-8 text-primary-foreground group-hover:animate-pulse" />
              <h1 className="text-xl font-bold font-headline text-primary-foreground transition-opacity duration-300" style={{ opacity: state === 'expanded' ? 1 : 0 }}>
-               Laravel Leap
+               Laralie
              </h1>
            </Link>
         </div>
@@ -45,7 +45,7 @@ export function SidebarContent() {
         <SidebarMenu className="p-2">
           {filteredTutorials.map((tutorial) => (
             <SidebarMenuItem key={tutorial.slug}>
-              <Link href={`/tutorials/${tutorial.slug}`} className="w-full" passHref>
+              <Link href={`/tutorials/${tutorial.slug}`} className="w-full">
                 <SidebarMenuButton 
                   asChild
                   isActive={pathname === `/tutorials/${tutorial.slug}` || (pathname === '/' && tutorial.slug === 'setup-laravel')}
