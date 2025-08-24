@@ -45,14 +45,17 @@ export function SidebarContent() {
         <SidebarMenu className="p-2">
           {filteredTutorials.map((tutorial) => (
             <SidebarMenuItem key={tutorial.slug}>
-              <Link href={`/tutorials/${tutorial.slug}`} className="w-full" legacyBehavior>
+              <Link href={`/tutorials/${tutorial.slug}`} className="w-full" passHref>
                 <SidebarMenuButton 
+                  asChild
                   isActive={pathname === `/tutorials/${tutorial.slug}` || (pathname === '/' && tutorial.slug === 'setup-laravel')}
                   className="w-full justify-start"
                   tooltip={tutorial.title}
                 >
-                  <Leaf className="h-4 w-4" />
-                  <span className="truncate transition-opacity duration-300" style={{ opacity: state === 'expanded' ? 1 : 0 }}>{tutorial.title}</span>
+                  <div>
+                    <Leaf className="h-4 w-4" />
+                    <span className="truncate transition-opacity duration-300" style={{ opacity: state === 'expanded' ? 1 : 0 }}>{tutorial.title}</span>
+                  </div>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
