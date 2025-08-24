@@ -1,0 +1,34 @@
+import { tutorials } from '@/lib/tutorials';
+import TutorialContent from '@/components/tutorial-content';
+import { notFound } from 'next/navigation';
+
+export async function generateStaticParams() {
+  return tutorials.map((tutorial) => ({
+    slug: tutorial.slug,
+  }));
+}
+
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const tutorial = tutorials.find((t) => t.slug === params.slug);
+
+  if (!tutorial) {
+    return {
+      title: 'Tutorial Not Found'
+    }
+  }
+
+  return {
+    title: `${tutorial.title} | Laravel Leap`,
+    description: tutorial.description,
+  }
+}
+
+export default function TutorialPage({ params }: { params: { slug: string } }) {
+  const tutorial = tutorials.find((t) => t.slug === params.slug);
+
+  if (!tutorial) {
+    notFound();
+  }
+
+  return <TutorialContent tutorial={tutorial} />;
+}
