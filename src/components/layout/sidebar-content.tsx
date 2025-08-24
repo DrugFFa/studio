@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { tutorials } from '@/lib/tutorials';
-import { SidebarHeader, SidebarInput, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
+import { SidebarHeader, SidebarInput, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger } from '@/components/ui/sidebar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Leaf } from 'lucide-react';
 
@@ -24,18 +24,21 @@ export function SidebarContent() {
     <>
       <SidebarHeader className="border-b border-sidebar-border">
         <div className="flex items-center gap-2">
-           <Link href="/" className="flex items-center gap-2 group">
+           <Link href="/" className="flex items-center gap-2 group whitespace-nowrap">
              <Leaf className="h-8 w-8 text-primary-foreground group-hover:animate-pulse" />
-             <h1 className="text-xl font-bold font-headline text-primary-foreground">
+             <h1 className="text-xl font-bold font-headline text-primary-foreground group-data-[state=collapsed]:hidden">
                Laravel Leap
              </h1>
            </Link>
         </div>
-        <SidebarInput 
-          placeholder="Search tutorials..." 
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        <div className="flex items-center gap-2 group-data-[state=expanded]:w-full">
+            <SidebarInput 
+              placeholder="Search tutorials..." 
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <SidebarTrigger className="hidden group-data-[state=expanded]:flex" />
+        </div>
       </SidebarHeader>
       <ScrollArea className="flex-1">
         <SidebarMenu className="p-2">
@@ -45,8 +48,9 @@ export function SidebarContent() {
                 <SidebarMenuButton 
                   isActive={pathname === `/tutorials/${tutorial.slug}` || (pathname === '/' && tutorial.slug === 'setup-laravel')}
                   className="w-full justify-start"
+                  tooltip={tutorial.title}
                 >
-                  {tutorial.title}
+                  <span className="truncate">{tutorial.title}</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>

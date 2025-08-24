@@ -1,6 +1,6 @@
 import { Header } from '@/components/layout/header';
 import { SidebarContent } from '@/components/layout/sidebar-content';
-import { Sidebar, SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
+import { Sidebar, SidebarProvider, SidebarInset, SidebarRail } from '@/components/ui/sidebar';
 import Chatbot from '@/components/chatbot';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -9,6 +9,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen">
         <Sidebar variant="sidebar" collapsible="icon">
           <SidebarContent />
+          <SidebarRail />
         </Sidebar>
         <SidebarInset>
             <Header />
