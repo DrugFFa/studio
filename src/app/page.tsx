@@ -17,10 +17,10 @@ export default function LandingPage() {
           </div>
 
           <div className="max-w-4xl animate-in fade-in slide-in-from-top-12 duration-1000">
-            <h1 className="text-5xl md:text-7xl font-bold font-headline bg-clip-text text-transparent bg-gradient-to-b from-primary to-accent">
+            <h1 className="text-5xl md:text-6xl font-bold font-headline bg-clip-text text-transparent bg-gradient-to-b from-primary to-accent">
               Master Laravel, The Modern Way.
             </h1>
-            <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
               Welcome to Laralie. Your interactive launchpad to conquer the Laravel framework, from fundamentals to advanced concepts, powered by AI.
             </p>
             <div className="mt-8 flex justify-center gap-4">

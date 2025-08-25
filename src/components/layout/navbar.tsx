@@ -40,8 +40,8 @@ export function Navbar() {
         isScrolled ? 'border-b bg-background/80 backdrop-blur-lg' : 'border-b border-transparent'
       )}
     >
-      <div className="container flex h-16 items-center">
-        <div className="mr-4 hidden md:flex">
+      <div className="container flex h-16 items-center justify-center">
+        <div className="mr-auto hidden md:flex">
           <Link href="/" className="flex items-center gap-2 font-bold text-lg">
             <BookOpen className="h-6 w-6 text-primary" />
             <span className="font-headline">Laralie</span>
@@ -63,8 +63,8 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex flex-1 items-center justify-between md:justify-end">
-          <div className="md:hidden">
+        <div className="flex flex-1 items-center justify-end md:ml-auto">
+          <div className="md:hidden mr-auto">
             <Link href="/" className="flex items-center gap-2 font-bold text-lg">
                 <BookOpen className="h-6 w-6 text-primary" />
                 <span className="font-headline">Laralie</span>
