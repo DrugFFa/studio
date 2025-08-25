@@ -21,13 +21,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/tutorials/:slug',
-        destination: '/learn/tutorials/:slug',
-        permanent: true,
-      },
-      {
-        source: '/app',
-        destination: '/learn',
+        source: '/learn',
+        destination: '/learn/tutorials/setup-laravel',
         permanent: true,
       }
     ]

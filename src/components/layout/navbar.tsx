@@ -36,7 +36,7 @@ export function Navbar() {
               href={link.href}
               className={cn(
                 'transition-colors hover:text-primary',
-                pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+                pathname.startsWith(link.href) && link.href !== '/' ? 'text-primary' : pathname === '/' && link.href === '/' ? 'text-primary' : 'text-muted-foreground'
               )}
             >
               {link.label}
@@ -44,44 +44,51 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex flex-1 items-center justify-end space-x-4">
-          <Button asChild>
-            <Link href="/learn">Get Started</Link>
-          </Button>
-        </div>
-
-        <div className="md:hidden">
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Toggle Menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left">
-                <div className="p-4">
-                    <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-8">
-                        <BookOpen className="h-6 w-6 text-primary" />
-                        <span className="font-headline">Laralie</span>
-                    </Link>
-                    <nav className="grid gap-4">
-                    {navLinks.map((link) => (
-                        <Link
-                            key={link.href}
-                            href={link.href}
-                            onClick={() => setIsOpen(false)}
-                            className={cn(
-                                'flex items-center py-2 text-lg font-medium transition-colors hover:text-primary',
-                                pathname === link.href ? 'text-primary' : 'text-muted-foreground'
-                            )}
-                        >
-                            {link.label}
-                        </Link>
-                    ))}
-                    </nav>
-                </div>
-            </SheetContent>
-          </Sheet>
+        <div className="flex flex-1 items-center justify-between md:justify-end">
+          <div className="md:hidden">
+            <Link href="/" className="flex items-center gap-2 font-bold text-lg">
+                <BookOpen className="h-6 w-6 text-primary" />
+                <span className="font-headline">Laralie</span>
+            </Link>
+          </div>
+          <div className="flex items-center space-x-4">
+            <Button asChild className="hidden md:flex">
+              <Link href="/learn">Get Started</Link>
+            </Button>
+            <div className="md:hidden">
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Toggle Menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left">
+                  <div className="p-4">
+                      <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-8" onClick={() => setIsOpen(false)}>
+                          <BookOpen className="h-6 w-6 text-primary" />
+                          <span className="font-headline">Laralie</span>
+                      </Link>
+                      <nav className="grid gap-4">
+                      {navLinks.map((link) => (
+                          <Link
+                              key={link.href}
+                              href={link.href}
+                              onClick={() => setIsOpen(false)}
+                              className={cn(
+                                  'flex items-center py-2 text-lg font-medium transition-colors hover:text-primary',
+                                  pathname.startsWith(link.href) && link.href !== '/' ? 'text-primary' : pathname === '/' && link.href === '/' ? 'text-primary' : 'text-muted-foreground'
+                              )}
+                          >
+                              {link.label}
+                          </Link>
+                      ))}
+                      </nav>
+                  </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+          </div>
         </div>
       </div>
     </header>

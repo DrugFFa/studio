@@ -21,6 +21,13 @@ export function SidebarContent() {
     );
   }, [search]);
 
+  const isActive = (slug: string) => {
+    if (pathname === '/learn' && slug === 'setup-laravel') {
+      return true;
+    }
+    return pathname === `/learn/tutorials/${slug}`;
+  }
+  
   return (
     <>
       <SidebarHeader className="border-b border-sidebar-border h-16">
@@ -48,7 +55,7 @@ export function SidebarContent() {
               <Link href={`/learn/tutorials/${tutorial.slug}`} className="w-full">
                 <SidebarMenuButton 
                   asChild
-                  isActive={pathname === `/learn/tutorials/${tutorial.slug}`}
+                  isActive={isActive(tutorial.slug)}
                   className="w-full justify-start"
                   tooltip={tutorial.title}
                 >
