@@ -290,11 +290,11 @@ SidebarRail.displayName = "SidebarRail"
 
 const SidebarInset = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"main">
+  React.ComponentProps<"div">
 >(({ className, ...props }, ref) => {
   const { state } = useSidebar();
   return (
-    <main
+    <div
       ref={ref}
       className={cn(
         "flex-1 transition-all duration-300 ease-in-out",

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { tutorials } from '@/lib/tutorials';
 import { SidebarHeader, SidebarInput, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Leaf } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 
 export function SidebarContent() {
   const pathname = usePathname();
@@ -26,7 +26,7 @@ export function SidebarContent() {
       <SidebarHeader className="border-b border-sidebar-border h-16">
         <div className="flex items-center gap-2 overflow-hidden">
            <Link href="/" className="flex items-center gap-2 group whitespace-nowrap">
-             <Leaf className="h-8 w-8 text-primary-foreground group-hover:animate-pulse" />
+             <BookOpen className="h-8 w-8 text-primary-foreground group-hover:animate-pulse" />
              <h1 className="text-xl font-bold font-headline text-primary-foreground transition-opacity duration-300" style={{ opacity: state === 'expanded' ? 1 : 0 }}>
                Laralie
              </h1>
@@ -45,15 +45,15 @@ export function SidebarContent() {
         <SidebarMenu className="p-2">
           {filteredTutorials.map((tutorial) => (
             <SidebarMenuItem key={tutorial.slug}>
-              <Link href={`/tutorials/${tutorial.slug}`} className="w-full">
+              <Link href={`/learn/tutorials/${tutorial.slug}`} className="w-full">
                 <SidebarMenuButton 
                   asChild
-                  isActive={pathname === `/tutorials/${tutorial.slug}` || (pathname === '/' && tutorial.slug === 'setup-laravel')}
+                  isActive={pathname === `/learn/tutorials/${tutorial.slug}`}
                   className="w-full justify-start"
                   tooltip={tutorial.title}
                 >
                   <div>
-                    <Leaf className="h-4 w-4" />
+                    <BookOpen className="h-4 w-4" />
                     <span className="truncate transition-opacity duration-300" style={{ opacity: state === 'expanded' ? 1 : 0 }}>{tutorial.title}</span>
                   </div>
                 </SidebarMenuButton>

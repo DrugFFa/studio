@@ -2,6 +2,8 @@ import { tutorials } from '@/lib/tutorials';
 import TutorialContent from '@/components/tutorial-content';
 import { notFound } from 'next/navigation';
 
+export const dynamic = 'force-static';
+
 export async function generateStaticParams() {
   return tutorials.map((tutorial) => ({
     slug: tutorial.slug,

@@ -18,6 +18,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/tutorials/:slug',
+        destination: '/learn/tutorials/:slug',
+        permanent: true,
+      },
+      {
+        source: '/app',
+        destination: '/learn',
+        permanent: true,
+      }
+    ]
+  },
 };
 
 export default nextConfig;
