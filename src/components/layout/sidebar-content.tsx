@@ -17,6 +17,7 @@ export function SidebarContent() {
     if (!search) return tutorials;
     return tutorials.filter(t => 
       t.title.toLowerCase().includes(search.toLowerCase()) || 
+      t.shortTitle.toLowerCase().includes(search.toLowerCase()) ||
       t.description.toLowerCase().includes(search.toLowerCase())
     );
   }, [search]);
@@ -61,7 +62,7 @@ export function SidebarContent() {
                 >
                   <div>
                     <BookOpen className="h-4 w-4" />
-                    <span className="truncate transition-opacity duration-300" style={{ opacity: state === 'expanded' ? 1 : 0 }}>{tutorial.title}</span>
+                    <span className="truncate transition-opacity duration-300" style={{ opacity: state === 'expanded' ? 1 : 0 }}>{tutorial.shortTitle}</span>
                   </div>
                 </SidebarMenuButton>
               </Link>

@@ -8,6 +8,7 @@ export type TutorialStep = {
 export type Tutorial = {
   slug: string;
   title: string;
+  shortTitle: string;
   description: string;
   steps: TutorialStep[];
 };
@@ -16,6 +17,7 @@ export const tutorials: Tutorial[] = [
   {
     slug: "setup-laravel",
     title: "Setup Proyek Laralie",
+    shortTitle: "Setup",
     description: "Panduan lengkap untuk menyiapkan lingkungan pengembangan Laravel dari awal. Studi kasus: Memulai proyek aplikasi katalog buku digital bernama Laralie.",
     steps: [
       {
@@ -43,6 +45,7 @@ export const tutorials: Tutorial[] = [
   {
     slug: "simple-crud",
     title: "CRUD Buku (Create, Read, Update, Delete)",
+    shortTitle: "CRUD",
     description: "Membangun fungsionalitas inti untuk mengelola data buku di aplikasi Laralie. Kita akan membuat Model, Migrasi, Controller, Rute, dan Views untuk operasi CRUD buku.",
     steps: [
       {
@@ -90,6 +93,7 @@ export const tutorials: Tutorial[] = [
   {
     slug: "authentication",
     title: "Sistem Autentikasi Pengguna",
+    shortTitle: "Auth",
     description: "Implementasikan sistem login dan registrasi yang aman menggunakan Laravel Breeze. Studi kasus: Menambahkan fitur autentikasi agar hanya pengguna terdaftar yang dapat mengelola data buku di aplikasi Laralie.",
     steps: [
       {
