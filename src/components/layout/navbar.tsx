@@ -40,41 +40,37 @@ export function Navbar() {
         isScrolled ? 'border-b bg-background/80 backdrop-blur-lg' : 'border-b border-transparent'
       )}
     >
-      <div className="container flex h-16 items-center justify-center">
-        <div className="mr-auto hidden md:flex">
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg">
+      <div className="container flex h-16 items-center justify-between">
+        {/* Logo for both Mobile and Desktop */}
+        <Link href="/" className="flex items-center gap-2 font-bold text-lg">
             <BookOpen className="h-6 w-6 text-primary" />
             <span className="font-headline">Laralie</span>
-          </Link>
-        </div>
-
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                'transition-colors hover:text-primary',
-                isActive(link.href) ? 'text-primary font-semibold' : 'text-muted-foreground'
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+        </Link>
+        
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center absolute left-1/2 -translate-x-1/2">
+          <div className="flex items-center space-x-6 text-sm font-medium">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  'transition-colors hover:text-primary',
+                  isActive(link.href) ? 'text-primary font-semibold' : 'text-muted-foreground'
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </nav>
 
-        <div className="flex flex-1 items-center justify-end md:ml-auto">
-          <div className="md:hidden mr-auto">
-            <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-                <BookOpen className="h-6 w-6 text-primary" />
-                <span className="font-headline">Laralie</span>
-            </Link>
-          </div>
-          <div className="flex items-center space-x-4">
-            <Button asChild className="hidden md:flex">
-              <Link href="/learn">Get Started</Link>
-            </Button>
-            <div className="md:hidden">
+        {/* Desktop Button and Mobile Menu Trigger */}
+        <div className="flex items-center space-x-4">
+          <Button asChild className="hidden md:flex">
+            <Link href="/learn">Get Started</Link>
+          </Button>
+          <div className="md:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -106,7 +102,6 @@ export function Navbar() {
                   </div>
               </SheetContent>
             </Sheet>
-          </div>
           </div>
         </div>
       </div>
