@@ -19,6 +19,12 @@ export function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
+  // A more robust active link check
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname.startsWith(href);
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
@@ -36,7 +42,7 @@ export function Navbar() {
               href={link.href}
               className={cn(
                 'transition-colors hover:text-primary',
-                pathname.startsWith(link.href) && link.href !== '/' ? 'text-primary' : pathname === '/' && link.href === '/' ? 'text-primary' : 'text-muted-foreground'
+                isActive(link.href) ? 'text-primary' : 'text-muted-foreground'
               )}
             >
               {link.label}
@@ -63,7 +69,7 @@ export function Navbar() {
                   <span className="sr-only">Toggle Menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left">
+              <SheetContent side="left" className="p-0">
                   <div className="p-4">
                       <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-8" onClick={() => setIsOpen(false)}>
                           <BookOpen className="h-6 w-6 text-primary" />
@@ -77,7 +83,7 @@ export function Navbar() {
                               onClick={() => setIsOpen(false)}
                               className={cn(
                                   'flex items-center py-2 text-lg font-medium transition-colors hover:text-primary',
-                                  pathname.startsWith(link.href) && link.href !== '/' ? 'text-primary' : pathname === '/' && link.href === '/' ? 'text-primary' : 'text-muted-foreground'
+                                   isActive(link.href) ? 'text-primary' : 'text-muted-foreground'
                               )}
                           >
                               {link.label}
